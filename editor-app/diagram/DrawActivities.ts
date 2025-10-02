@@ -72,7 +72,13 @@ export function drawActivities(ctx: DrawContext) {
     .attr("stroke-width", config.presentation.activity.strokeWidth)
     .attr("fill", (a: Activity, i: number) => {
       if (typeof a.colour!='undefined'){
-        return a.colour;
+        if(a.colour.length>2){
+          return a.colour;
+        } else {
+          return config.presentation.activity.fill[   
+            i % config.presentation.activity.fill.length
+          ]
+        }
       } else {
         return config.presentation.activity.fill[   
           i % config.presentation.activity.fill.length
