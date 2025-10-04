@@ -17,16 +17,21 @@ interface Props {
   showConfigModal: boolean;
   setShowConfigModal: Dispatch<SetStateAction<boolean>>;
   dataset: Model;
+  updateDataset: Dispatch<Dispatch<Model>>
 }
 
 const SetConfig = (props: Props) => {
-  const { configData, setConfigData, showConfigModal, setShowConfigModal, dataset  } =
+  const { configData, setConfigData, showConfigModal, setShowConfigModal, dataset, updateDataset  } =
     props;
 
   const [inputs, setInputs] = useState(configData);
   const [uploadError, setUploadError] = useState("");
 
   function downloadConfig() {
+    inputs.individualsArray = [];
+    dataset.individuals.forEach( i => {
+      inputs.individualsArray.push(i.id)
+    });
     saveFile(JSON.stringify(inputs),
       "activity_diagram_settings.json", "application/json");
   }
@@ -42,6 +47,22 @@ const SetConfig = (props: Props) => {
         dataset.activities.forEach( a => {
           a.colour = loadedConfig.activityColourArray[a.id];
         }) 
+        // Now write individuals order array (if present)
+        if(loadedConfig.individualsArray != 'undefined'){
+          let individualsMap = new Map();
+          loadedConfig.individualsArray.forEach((i: string) => {
+            if(dataset.individuals.has(i)){ // Allows for an id in loaded settings but not in diagram.
+              individualsMap.set(i, dataset.individuals.get(i));
+            }
+          });
+          dataset.individuals.forEach(i => { // Allows for individuals in diagram that are not in settings.
+            if( !individualsMap.has(i.id) ){
+              individualsMap.set(i.id,i);
+            }
+          });
+          updateDataset((d: any) => (d.individuals = individualsMap));
+        }
+
       })
       .catch((e: any) => {
         setUploadError(
@@ -62,7 +83,7 @@ const SetConfig = (props: Props) => {
       if (typeof(a.colour) != 'undefined'){
         configData.activityColourArray[a.id] = a.colour;
       }
-    })  
+    })
   };
   const handleAdd = (event: any) => {
     event.preventDefault();

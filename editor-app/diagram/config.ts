@@ -64,6 +64,7 @@ export interface ConfigData {
     };
   };
   activityColourArray: {[key: string]: string | undefined}; // [uuid, colour]
+  individualsArray?: string[];
 }
 
 export const config: ConfigData = {
@@ -140,5 +141,6 @@ export const config: ConfigData = {
       "maxChars": 24
     }
   },
-  activityColourArray: {}
+  activityColourArray: {},
+  individualsArray: []
 };

@@ -115,7 +115,13 @@ export default function ActivityDiagramWrap() {
   };
 
   const individualsArray: Individual[] = [];
+  /*configData.individualsArray = []
+  dataset.individuals.forEach((i: Individual) => {
+    individualsArray.push(i);
+    configData.individualsArray.push(i.id)
+  });*/
   dataset.individuals.forEach((i: Individual) => individualsArray.push(i));
+
 
   const activitiesArray: Activity[] = [];
   dataset.activities.forEach((a: Activity) => activitiesArray.push(a));
@@ -188,6 +194,7 @@ export default function ActivityDiagramWrap() {
               showConfigModal={showConfigModal}
               setShowConfigModal={setShowConfigModal}
               dataset={dataset}
+              updateDataset={updateDataset}
             />
             <ExportSvg dataset={dataset} svgRef={svgRef} />
             <ExportJson dataset={dataset} />
