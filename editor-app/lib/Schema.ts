@@ -17,6 +17,7 @@ export interface STExtent {
   type: Maybe<Kind>;
   description?: string;
   colour?: string;
+  textOffset?: number,
   beginning: number;
   ending: number;
 }

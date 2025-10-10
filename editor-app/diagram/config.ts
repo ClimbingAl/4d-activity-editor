@@ -65,6 +65,7 @@ export interface ConfigData {
   };
   activityColourArray: {[key: string]: string | undefined}; // [uuid, colour]
   individualsArray?: string[];
+  activityTextOffestArray: {[key: string]: number | undefined}; // [uuid, number]
 }
 
 export const config: ConfigData = {
@@ -142,5 +143,6 @@ export const config: ConfigData = {
     }
   },
   activityColourArray: {},
-  individualsArray: []
+  individualsArray: [],
+  activityTextOffestArray: {}
 };

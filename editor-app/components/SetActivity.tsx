@@ -42,6 +42,7 @@ const SetActivity = (props: Props) => {
     type: dataset.defaultActivityType,
     description: "",
     colour: "",
+    textOffset: 0,
     beginning: 0,
     ending: 1,
     participations: new Map<string, Participation>(),
@@ -287,8 +288,18 @@ const SetActivity = (props: Props) => {
                 className="form-control"
               />
             </Form.Group>
+            <Form.Group className="mb-3" controlId="formIndividualOffset">
+              <Form.Label>Text label offset position</Form.Label>
+              <Form.Control
+                type="number"
+                name="textOffset"
+                value={inputs.textOffset}
+                onChange={handleChange}
+                className="form-control"
+              />
+            </Form.Group>
             <Form.Group className="mb-3" controlId="formIndividualBeginning">
-              <Form.Label>Beginning</Form.Label>
+              <Form.Label>Beginning (Unix time)</Form.Label>
               <Form.Control
                 type="number"
                 name="beginning"
@@ -301,7 +312,7 @@ const SetActivity = (props: Props) => {
               />
             </Form.Group>
             <Form.Group className="mb-3" controlId="formIndividualEnding">
-              <Form.Label>Ending</Form.Label>
+              <Form.Label>Ending (Unix time)</Form.Label>
               <Form.Control
                 type="number"
                 name="ending"

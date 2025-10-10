@@ -46,6 +46,7 @@ const SetConfig = (props: Props) => {
         // Now write activity colour setting to each activity (if present)
         dataset.activities.forEach( a => {
           a.colour = loadedConfig.activityColourArray[a.id];
+          a.textOffset = loadedConfig.activityTextOffestArray[a.id];
         }) 
         // Now write individuals order array (if present)
         if(loadedConfig.individualsArray != 'undefined'){
@@ -82,6 +83,12 @@ const SetConfig = (props: Props) => {
     dataset.activities.forEach( a => {
       if (typeof(a.colour) != 'undefined'){
         configData.activityColourArray[a.id] = a.colour;
+      }
+    });
+    configData.activityTextOffestArray = {};
+    dataset.activities.forEach( a => {
+      if (typeof(a.textOffset) != 'undefined'){
+        configData.activityTextOffestArray[a.id] = a.textOffset;
       }
     })
   };

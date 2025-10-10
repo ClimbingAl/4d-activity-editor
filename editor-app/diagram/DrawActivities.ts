@@ -154,19 +154,24 @@ function labelActivities(
         position = box.y - config.labels.activity.topMargin / 1.5;
         return position;
       }
+      let textOffset = 0;
+      if (d.textOffset){
+        textOffset = d.textOffset;
+      }
       if (
         ((box.height + config.layout.individual.gap * 0.4) /
           individualBoxHeight) %
           2 ==
         0
       ) {
-        position = box.y + box.height / 2;
+        position = box.y + (box.height / 2) + (textOffset*individualBoxHeight);
       } else {
         position =
           box.y +
           box.height / 2 -
           config.layout.individual.height / 2 -
-          config.layout.individual.gap / 2;
+          config.layout.individual.gap / 2 +
+          (textOffset*individualBoxHeight);
       }
       position += config.labels.activity.topMargin;
       return position;
@@ -174,7 +179,7 @@ function labelActivities(
     .attr("text-anchor", "middle")
     .attr("font-family", "Roboto, Arial, sans-serif")
     .attr("font-size", config.labels.activity.fontSize)
-    .attr("fill", config.labels.activity.color)
+    .attr("fill", (d: Activity) => d.colour )
     .text((d: Activity) => {
       let label = d["name"];
       if (label.length > config.labels.activity.maxChars) {
@@ -185,7 +190,7 @@ function labelActivities(
     })
 
     .each((d: Activity, i: number, nodes: SVGGraphicsElement[]) => {
-      removeLabelIfItOverlaps(labels, nodes[i]);
+      //removeLabelIfItOverlaps(labels, nodes[i]);
       labels.push(nodes[i].getBBox());
     });
 }

@@ -10,6 +10,7 @@ export class ActivityImpl implements Activity {
   type: Kind;
   description?: string;
   colour?: string;
+  textOffset?: number;
   beginning: number;
   ending: number;
   participations: Map<string, Participation>;
@@ -23,6 +24,7 @@ export class ActivityImpl implements Activity {
     ending: number,
     description?: string,
     colour?: string,
+    textOffset?: number,
     partOf?: string
   ) {
     this.id = id;
@@ -37,6 +39,11 @@ export class ActivityImpl implements Activity {
       this.colour = colour;
     } else {
       this.colour = "";
+    }
+    if (textOffset){
+      this.textOffset = textOffset;
+    } else {
+      this.textOffset = 0;
     }
     this.participations = new Map<string, Participation>();
     this.partOf = partOf;
